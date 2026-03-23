@@ -1546,7 +1546,7 @@ function G.UIDEF.sleeve_description(sleeve_key, minw, padding)
     minw = minw or 5.5
     padding = padding or 0
     local sleeve_center = CardSleeves.Sleeve:get_obj(sleeve_key)
-    local ret_nodes, full_UI_table = {}, {}
+    local ret_nodes, full_UI_table = {}, { no_styled_name = true }
     local sleeve_name = ""
     if sleeve_center then
         sleeve_center.generate_ui(create_fake_sleeve(sleeve_center), {}, nil, ret_nodes, nil, full_UI_table)
@@ -1849,7 +1849,7 @@ function G.UIDEF.challenge_description_tab(args)
         local challenge = G.CHALLENGES[args._id]
         if challenge.sleeve then
             local sleeve_center = CardSleeves.Sleeve:get_obj(challenge.sleeve)
-            local ret_nodes, full_UI_table = {}, {}
+            local ret_nodes, full_UI_table = {}, { no_styled_name = true }
             sleeve_center.generate_ui(create_fake_sleeve(sleeve_center), {}, nil, ret_nodes, nil, full_UI_table)
             local sleeve_name = full_UI_table.name or ret_nodes.name
             local UI_node = {
@@ -2201,7 +2201,7 @@ function Card:hover()
             end
         end
 
-        local ret_nodes, full_UI_table = {}, {}
+        local ret_nodes, full_UI_table = {}, { no_styled_name = true }
         sleeve_center.generate_ui(fake_sleeve_center, {}, nil, ret_nodes, nil, full_UI_table)
         local sleeve_name = full_UI_table.name or ret_nodes.name or "NAME ERROR"
         local desc_t = {}
@@ -2391,7 +2391,7 @@ if Galdur then
 
     local function set_sleeve_text(sleeve_center)
         -- sets deck name to sleeve name in Galdur's deck preview
-        local ret_nodes, full_UI_table = {}, {}
+        local ret_nodes, full_UI_table = {}, { no_styled_name = true }
         sleeve_center.generate_ui(create_fake_sleeve(sleeve_center), {}, nil, ret_nodes, nil, full_UI_table)
         local sleeve_name = full_UI_table.name or ret_nodes.name
         local texts = split_string_2(sleeve_name)
@@ -2414,7 +2414,7 @@ if Galdur then
         end
         local sleeve_center = CardSleeves.Sleeve:get_obj(quick_start_sleeve)
         if sleeve_center then
-            local ret_nodes, full_UI_table = {}, {}
+            local ret_nodes, full_UI_table = {}, { no_styled_name = true }
             sleeve_center.generate_ui(create_fake_sleeve(sleeve_center), {}, nil, ret_nodes, nil, full_UI_table)
             local sleeve_name = full_UI_table.name or ret_nodes.name
             return sleeve_name
